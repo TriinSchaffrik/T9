@@ -1,0 +1,240 @@
+import os
+import random
+import time
+from pathlib import Path
+
+import requests
+from sentinelhub import SHConfig, SentinelHubStatistical
+
+
+def load_env_file(env_path=None):
+    if env_path is None:
+        env_path = Path(__file__).resolve().parents[1] / ".env"
+    else:
+        env_path = Path(env_path)
+
+    if not env_path.exists():
+        return
+
+    for line in env_path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, value = line.split("=", 1)
+        key = key.strip()
+        value = value.strip().strip('"').strip("'")
+        os.environ.setdefault(key, value)
+
+
+def fetch_access_token(client_id, client_secret, token_url, timeout=60):
+    r = requests.post(
+        token_url,
+        data={
+            "grant_type": "client_credentials",
+            "client_id": client_id,
+            "client_secret": client_secret
+        },
+        timeout=timeout
+    )
+
+    print("TOKEN STATUS:", r.status_code)
+
+    if r.status_code != 200:
+        print(r.text)
+        raise RuntimeError("Failed to obtain access token.")
+
+    return r.json()["access_token"]
+
+
+def get_config(client_id, client_secret, base_url, token_url):
+    config = SHConfig(use_defaults=True)
+    config.sh_client_id = client_id
+    config.sh_client_secret = client_secret
+    config.sh_base_url = base_url
+    config.sh_token_url = token_url
+
+    print("BASE URL:", config.sh_base_url)
+    print("TOKEN URL:", config.sh_token_url)
+    print("CLIENT ID present:", bool(config.sh_client_id))
+    print("CLIENT SECRET present:", bool(config.sh_client_secret))
+    print("CLIENT ID prefix:", config.sh_client_id[:10] if config.sh_client_id else "MISSING")
+
+    return config
+
+
+def check_token(config):
+    fetch_access_token(config.sh_client_id, config.sh_client_secret, config.sh_token_url, timeout=30)
+    print("Token check OK")
+
+
+# Statistical API client
+
+DEFAULT_BAND_NAMES = [
+    "B2", "B3", "B4", "B5", "B6", "B7", "B8", "B8A", "B11", "B12"
+]
+DEFAULT_INDEX_NAMES = ["NDVI", "NDRE", "NDMI", "NBR", "EVI", "CIRE"]
+
+
+def normalize_filter_to_list(value):
+    if value is None:
+        return None
+    if isinstance(value, (list, tuple, set)):
+        return list(value)
+    return [value]
+
+
+def apply_filters(gdf, subregion, split, subregion_col="subregion", split_col="dataset_split"):
+    subregions = normalize_filter_to_list(subregion)
+    splits = normalize_filter_to_list(split)
+
+    if subregions is not None:
+        gdf = gdf[gdf[subregion_col].isin(subregions)].copy()
+
+    if splits is not None:
+        gdf = gdf[gdf[split_col].isin(splits)].copy()
+
+    return gdf
+
+
+def make_request(geom, config, evalscript, time_range, aggregation_interval, data_collection,
+                  maxcc=0.3, resolution=(10, 10)):
+    if geom.crs.pyproj_crs().is_geographic:
+        raise ValueError(
+            f"Statistical API geometry is in geographic CRS {geom.crs}; resolution={resolution} "
+            "would be in degrees. Reproject the parcels to EPSG:3301 (CRS(3301)) first."
+        )
+    start, end = time_range
+
+    return SentinelHubStatistical(
+        aggregation=SentinelHubStatistical.aggregation(
+            evalscript=evalscript,
+            time_interval=(start, end),
+            aggregation_interval=aggregation_interval,
+            resolution=resolution
+        ),
+        input_data=[
+            SentinelHubStatistical.input_data(
+                data_collection=data_collection,
+                maxcc=maxcc
+            )
+        ],
+        geometry=geom,
+        config=config,
+        calculations={
+            "default": {
+                "statistics": {
+                    "default": {
+                        "percentiles": {
+                            "k": [50]
+                        }
+                    }
+                }
+            }
+        }
+    )
+
+
+def request_with_retry(row_id, geom, config, evalscript, time_range, aggregation_interval,
+                        data_collection, refresh_config_fn, max_retries=12, maxcc=0.3):
+    for attempt in range(1, max_retries + 1):
+        try:
+            request = make_request(geom, config, evalscript, time_range, aggregation_interval,
+                                    data_collection, maxcc=maxcc)
+            data = request.get_data()
+            return data, config
+
+        except Exception as e:
+            txt = str(e)
+
+            if "unauthorized_client" in txt or "Invalid client or Invalid client credentials" in txt:
+                print(f"Credential error for object {row_id}")
+                print(txt)
+                return None, config
+
+            if "401" in txt or "AccessToken signature expired" in txt or "Unauthorized" in txt:
+                print(f"401 token issue for object {row_id}, refreshing config ({attempt}/{max_retries})")
+                config = refresh_config_fn()
+                wait = min(2 * attempt, 20)
+                time.sleep(wait)
+                continue
+
+            if "429" in txt or "Too Many Requests" in txt or "RATE_LIMIT_EXCEEDED" in txt:
+                wait = min((2 ** attempt) + random.uniform(0, 2), 90)
+                print(f"429 rate limit for object {row_id}, waiting {wait:.1f} s ({attempt}/{max_retries})")
+                time.sleep(wait)
+                continue
+
+            if (
+                "500" in txt or
+                "502" in txt or
+                "503" in txt or
+                "504" in txt or
+                "Bad Gateway" in txt or
+                "Service Unavailable" in txt
+            ):
+                wait = min((2 ** attempt) + random.uniform(0, 2), 90)
+                print(f"Temporary server error for object {row_id}, waiting {wait:.1f} s ({attempt}/{max_retries})")
+                time.sleep(wait)
+                continue
+
+            print(f"Error for object {row_id}: {e}")
+            return None, config
+
+    print(f"Error for object {row_id}: max retry count reached")
+    return None, config
+
+
+def get_stat_mean_and_median(stats_dict):
+    mean_val = stats_dict.get("mean")
+    median_val = stats_dict.get("percentiles", {}).get("50.0")
+    return mean_val, median_val
+
+
+def safe_get_stats(stats_container, band_name):
+    try:
+        return stats_container[band_name]["stats"]
+    except Exception:
+        return {}
+
+
+def parse_stats(data, row, band_names=None, index_names=None):
+    band_names = band_names or DEFAULT_BAND_NAMES
+    index_names = index_names or DEFAULT_INDEX_NAMES
+
+    out = []
+
+    if not data or "data" not in data[0]:
+        return out
+
+    for interval in data[0]["data"]:
+        outputs = interval.get("outputs", {})
+
+        if "bands" not in outputs or "indices" not in outputs:
+            continue
+
+        band_stats = outputs["bands"]["bands"]
+        idx_stats = outputs["indices"]["bands"]
+
+        row_out = {
+            "id": row["id"],
+            "date_from": interval["interval"]["from"],
+            "date_to": interval["interval"]["to"],
+        }
+
+        for i, name in enumerate(band_names):
+            mean_val, median_val = get_stat_mean_and_median(safe_get_stats(band_stats, f"B{i}"))
+            row_out[f"{name}_mean"] = mean_val
+            row_out[f"{name}_median"] = median_val
+
+        for i, name in enumerate(index_names):
+            mean_val, median_val = get_stat_mean_and_median(safe_get_stats(idx_stats, f"B{i}"))
+            row_out[f"{name}_mean"] = mean_val
+            row_out[f"{name}_median"] = median_val
+
+        row_out["target"] = row.get("target")
+        row_out["split"] = row.get("dataset_split")
+        row_out["subregion"] = row.get("subregion")
+
+        out.append(row_out)
+
+    return out

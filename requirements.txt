@@ -1,0 +1,17 @@
+geopandas==1.1.4
+numpy==2.4.4
+pandas==3.0.3
+pyogrio==0.13.0
+rasterio==1.5.0
+rasterstats==0.21.0
+requests==2.34.0
+shapely==2.1.2
+ipykernel
+matplotlib==3.11.2   # 6_Performance_metrics.ipynb
+# Sentinel-2 download scripts (sentinel2/)
+sentinelhub==3.11.5
+# Model training (train/train_models.py)
+scikit-learn==1.9.1
+xgboost==3.4.1
+lightgbm==4.7.0
+catboost==1.2.10

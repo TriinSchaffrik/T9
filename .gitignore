@@ -1,0 +1,18 @@
+# secrets
+.env
+
+# environment
+.venv/
+__pycache__/
+
+# large or licensed data, generated outputs
+data/*
+!data/soil_siffer_groups.csv
+output/*
+!output/models/
+*.part
+
+# editor / tool settings
+.claude/
+.vscode/
+.ipynb_checkpoints/

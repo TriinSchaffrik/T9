@@ -1,0 +1,122 @@
+siffer,name_et,name_en,group_id,group,moisture,base_status
+Kh',Väga õhuke paepealne muld,Very thin soil on limestone,1,CALC_DRY,1,4
+Kh'',Õhuke paepealne muld,Thin soil on limestone,1,CALC_DRY,1,4
+Kr,Koreserikas rähkmuld,Gravel-rich rendzina,1,CALC_DRY,1,4
+K,Rähkmuld,Rendzina (stony calcareous soil),1,CALC_DRY,1,4
+Kk,Klibumuld,Gravelly (shingle) soil,1,CALC_DRY,1,4
+E2k,Keskmiselt erodeeritud rähkmuld,Moderately eroded rendzina,1,CALC_DRY,1,4
+E3k,Tugevasti erodeeritud rähkmuld,Strongly eroded rendzina,1,CALC_DRY,1,4
+B,Rusukaldemuld,Talus (scree slope) soil,1,CALC_DRY,1,4
+Kor,Koreserikas leostunud muld,Gravel-rich leached soil,2,RICH_DRY,1,3
+Ko,Leostunud muld,Leached soil,2,RICH_DRY,1,3
+KI,Leetjas muld,Slightly podzolized (leachy) soil,2,RICH_DRY,1,3
+E2o,Keskmiselt erodeeritud leostunud ja leetjas muld,Moderately eroded leached/leachy soil,2,RICH_DRY,1,3
+E3o,Tugevasti erodeeritud leostunud ja leetjas muld,Strongly eroded leached/leachy soil,2,RICH_DRY,1,3
+D,Deluviaalmuld,Colluvial (deluvial) soil,2,RICH_DRY,1,3
+LP,Kahkjas leetunud muld,Pseudopodzolic (albeluvic) soil,3,PODZ_LOAM,1,2
+LkI,Nõrgalt leetunud muld,Weakly podzolized soil,3,PODZ_LOAM,1,2
+LkII,Keskmiselt leetunud muld,Moderately podzolized soil,3,PODZ_LOAM,1,2
+LkIII,Tugevasti leetunud muld,Strongly podzolized soil,3,PODZ_LOAM,1,2
+Lk,Leetunud muld,Podzolized soil (degree not given),3,PODZ_LOAM,1,2
+E2I,Keskmiselt erodeeritud kahkjas leetunud ja leetunud muld,Moderately eroded pseudopodzolic/podzolized soil,3,PODZ_LOAM,1,2
+E3I,Tugevasti erodeeritud kahkjas leetunud ja leetunud muld,Strongly eroded pseudopodzolic/podzolized soil,3,PODZ_LOAM,1,2
+L(k)I,Nõrgalt leetunud huumuslik leedemuld,Weakly podzolized humic podzol,4,SAND_PODZOL,1,1
+L(k)II,Keskmiselt leetunud huumuslik leedemuld,Moderately podzolized humic podzol,4,SAND_PODZOL,1,1
+L(k)III,Tugevasti leetunud huumuslik leedemuld,Strongly podzolized humic podzol,4,SAND_PODZOL,1,1
+Lo,Primitiivne leedemuld (liivmuld),Primitive podzol (sand soil),4,SAND_PODZOL,1,1
+LI,Nõrgalt leetunud leedemuld,Weakly podzolized podzol,4,SAND_PODZOL,1,1
+LII,Keskmiselt leetunud leedemuld,Moderately podzolized podzol,4,SAND_PODZOL,1,1
+LIII,Tugevasti leetunud leedemuld,Strongly podzolized podzol,4,SAND_PODZOL,1,1
+Ls,Sekundaarne leedemuld,Secondary podzol,4,SAND_PODZOL,1,1
+L,Leedemuld,Podzol (degree not given),4,SAND_PODZOL,1,1
+Kh'g,Gleistunud väga õhuke paepealne muld,Gleyed very thin soil on limestone,5,RICH_GLEYED,2,4
+Kh''g,Gleistunud õhuke paepealne muld,Gleyed thin soil on limestone,5,RICH_GLEYED,2,4
+Krg,Gleistunud koreserikas rähkmuld,Gleyed gravel-rich rendzina,5,RICH_GLEYED,2,4
+Kg,Gleistunud rähkmuld,Gleyed rendzina,5,RICH_GLEYED,2,4
+Kkg,Gleistunud klibumuld,Gleyed gravelly soil,5,RICH_GLEYED,2,4
+Bg,Gleistunud rusukaldemuld,Gleyed talus soil,5,RICH_GLEYED,2,4
+Korg,Gleistunud koreserikas leostunud muld,Gleyed gravel-rich leached soil,5,RICH_GLEYED,2,3
+Kog,Gleistunud leostunud muld,Gleyed leached soil,5,RICH_GLEYED,2,3
+KIg,Gleistunud leetjas muld,Gleyed leachy soil,5,RICH_GLEYED,2,3
+Dg,Gleistunud deluviaalmuld,Gleyed colluvial soil,5,RICH_GLEYED,2,3
+LPg,Gleistunud kahkjas leetunud muld,Gleyed pseudopodzolic soil,6,PODZ_GLEYED,2,2
+LkIg,Gleistunud nõrgalt leetunud muld,Gleyed weakly podzolized soil,6,PODZ_GLEYED,2,2
+LkIIg,Gleistunud keskmiselt leetunud muld,Gleyed moderately podzolized soil,6,PODZ_GLEYED,2,2
+LkIIIg,Gleistunud tugevasti leetunud muld,Gleyed strongly podzolized soil,6,PODZ_GLEYED,2,2
+Lkg,Gleistunud leetunud muld,Gleyed podzolized soil (degree not given),6,PODZ_GLEYED,2,2
+L(k)Ig,Gleistunud nõrgalt leetunud huumuslik leedemuld,Gleyed weakly podzolized humic podzol,6,PODZ_GLEYED,2,1
+L(k)IIg,Gleistunud keskmiselt leetunud huumuslik leedemuld,Gleyed moderately podzolized humic podzol,6,PODZ_GLEYED,2,1
+L(k)IIIg,Gleistunud tugevasti leetunud huumuslik leedemuld,Gleyed strongly podzolized humic podzol,6,PODZ_GLEYED,2,1
+LIg,Gleistunud nõrgalt leetunud leedemuld,Gleyed weakly podzolized podzol,6,PODZ_GLEYED,2,1
+LIIg,Gleistunud keskmiselt leetunud leedemuld,Gleyed moderately podzolized podzol,6,PODZ_GLEYED,2,1
+LIIIg,Gleistunud tugevasti leetunud leedemuld,Gleyed strongly podzolized podzol,6,PODZ_GLEYED,2,1
+Lsg,Gleistunud sekundaarne leedemuld,Gleyed secondary podzol,6,PODZ_GLEYED,2,1
+Lg,Gleistunud leedemuld,Gleyed podzol (degree not given),6,PODZ_GLEYED,2,1
+Gh',Väga õhuke paepealne gleimuld,Very thin gley soil on limestone,7,RICH_GLEY,3,4
+Gh'',Õhuke paepealne gleimuld,Thin gley soil on limestone,7,RICH_GLEY,3,4
+Gkr,Koreserikas rähkne gleimuld,Gravel-rich calcareous gley soil,7,RICH_GLEY,3,4
+Gk,Rähkne gleimuld,Calcareous (rendzic) gley soil,7,RICH_GLEY,3,4
+BG,Rusukalde gleimuld,Talus gley soil,7,RICH_GLEY,3,4
+Gor,Koreserikas leostunud gleimuld,Gravel-rich leached gley soil,7,RICH_GLEY,3,3
+Go,Leostunud gleimuld,Leached gley soil,7,RICH_GLEY,3,3
+GI,Leetjas gleimuld,Leachy gley soil,7,RICH_GLEY,3,3
+DG,Deluviaal-gleimuld,Colluvial gley soil,7,RICH_GLEY,3,3
+LPG,Kahkjas leetunud gleimuld,Pseudopodzolic gley soil,8,PODZ_GLEY,3,2
+LkG,Leetunud gleimuld,Podzolized gley soil,8,PODZ_GLEY,3,2
+LG,Leede-gleimuld,Podzolic gley soil (gley podzol),8,PODZ_GLEY,3,1
+Gh1,Paepealne turvastunud muld,Peaty soil on limestone,9,PEATY,4,4
+Go1,Küllastunud turvastunud muld,Base-saturated peaty soil,9,PEATY,4,3
+GI1,Küllastumata turvastunud muld,Unsaturated peaty soil,9,PEATY,4,2
+LG1,Leede-turvastunud muld,Podzolic peaty soil,9,PEATY,4,1
+M',Väga õhuke madalsoomuld,Very thin fen peat soil,10,FEN_PEAT,5,3
+M'',Õhuke madalsoomuld,Thin fen peat soil,10,FEN_PEAT,5,3
+M''',Sügav madalsoomuld,Deep fen peat soil,10,FEN_PEAT,5,3
+S',Väga õhuke siirdesoomuld,Very thin transitional-mire peat soil,11,BOG_PEAT,5,2
+S'',Õhuke siirdesoomuld,Thin transitional-mire peat soil,11,BOG_PEAT,5,2
+S''',Sügav siirdesoomuld,Deep transitional-mire peat soil,11,BOG_PEAT,5,2
+R',Väga õhuke rabamuld,Very thin raised-bog peat soil,11,BOG_PEAT,5,1
+R'',Õhuke rabamuld,Thin raised-bog peat soil,11,BOG_PEAT,5,1
+R''',Sügav rabamuld,Deep raised-bog peat soil,11,BOG_PEAT,5,1
+Ag,Gleistunud lammimuld,Gleyed floodplain soil,12,ALLUVIAL,2,3
+AG,Lammi-gleimuld,Floodplain gley soil,12,ALLUVIAL,3,3
+AG1,Lammi-turvastunud muld,Floodplain peaty soil,12,ALLUVIAL,4,3
+AM',Väga õhuke lammi-madalsoomuld,Very thin floodplain fen soil,12,ALLUVIAL,5,3
+AM'',Õhuke lammi-madalsoomuld,Thin floodplain fen soil,12,ALLUVIAL,5,3
+AM''',Sügav lammi-madalsoomuld,Deep floodplain fen soil,12,ALLUVIAL,5,3
+Ar,Sooldunud primitiivne muld,Saline primitive soil,13,COASTAL,1,3
+ArG,Sooldunud gleimuld,Saline gley soil,13,COASTAL,3,3
+ArG1,Sooldunud turvastunud muld,Saline peaty soil,13,COASTAL,4,3
+Gr,Ranniku-gleimuld,Coastal gley soil,13,COASTAL,3,3
+Gr1,Ranniku-turvastunud muld,Coastal peaty soil,13,COASTAL,4,3
+Mr,Ranniku-madalsoomuld,Coastal fen soil,13,COASTAL,5,3
+Tz,Maetud muld,Buried soil,14,ANTHROPOGENIC,1,
+Tzg,Gleistunud maetud muld,Gleyed buried soil,14,ANTHROPOGENIC,2,
+TzG,Maetud gleimuld,Buried gley soil,14,ANTHROPOGENIC,3,
+TzM,Maetud madalsoomuld,Buried fen soil,14,ANTHROPOGENIC,5,
+Tx,Eemaldatud muld,Removed (stripped) soil,14,ANTHROPOGENIC,1,
+Txg,Gleistunud eemaldatud muld,Gleyed removed soil,14,ANTHROPOGENIC,2,
+TxG,Eemaldatud gleimuld,Removed gley soil,14,ANTHROPOGENIC,3,
+TxM,Eemaldatud madalsoomuld,Removed fen soil (cut-over fen),14,ANTHROPOGENIC,5,
+TxR,Eemaldatud rabamuld,Removed bog soil (cut-over bog),14,ANTHROPOGENIC,5,
+Ty,Segatud muld,Mixed soil,14,ANTHROPOGENIC,1,
+Tyg,Gleistunud segatud muld,Gleyed mixed soil,14,ANTHROPOGENIC,2,
+TyG,Segatud gleimuld,Mixed gley soil,14,ANTHROPOGENIC,3,
+TyM,Segatud madalsoomuld,Mixed fen soil,14,ANTHROPOGENIC,5,
+Tu,Puistangumuld,Dump (spoil) soil,14,ANTHROPOGENIC,1,
+Tug,Gleistunud puistangumuld,Gleyed dump soil,14,ANTHROPOGENIC,2,
+TuG,Puistangu gleimuld,Dump gley soil,14,ANTHROPOGENIC,3,
+TuM,Puistangu madalsoomuld,Dump fen soil,14,ANTHROPOGENIC,5,
+Pu,Puistangupinnas,Dump ground,14,ANTHROPOGENIC,1,
+Pug,Gleistunud puistangupinnas,Gleyed dump ground,14,ANTHROPOGENIC,2,
+PuG,Glei-puistangupinnas,Gley dump ground,14,ANTHROPOGENIC,3,
+Pp,Paljandpinnas,Exposed (bare) ground,14,ANTHROPOGENIC,1,
+Ppg,Gleistunud paljandpinnas,Gleyed exposed ground,14,ANTHROPOGENIC,2,
+PpG,Glei-paljandpinnas,Gley exposed ground,14,ANTHROPOGENIC,3,
+C,Tehispinnas,Artificial (sealed) surface,14,ANTHROPOGENIC,1,
+Av,Veealune muld,Underwater soil,0,NODATA_WATER,,
+Arv,Sooldunud veealune muld,Saline underwater soil,0,NODATA_WATER,,
+M,Madalsoomuld (sügavus määramata),Fen peat soil (depth not given),10,FEN_PEAT,5,3
+Meri,Meri,Sea,0,NODATA_WATER,,
+Veeala,"Veeala, asustus või määramata","Water body, settlement or unmapped",0,NODATA_WATER,,
+S,Siirdesoomuld (sügavus määramata),Transitional-mire peat soil (depth not given),11,BOG_PEAT,5,2
+AM,Lammi-madalsoomuld (sügavus määramata),Floodplain fen soil (depth not given),12,ALLUVIAL,5,3
