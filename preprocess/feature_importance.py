@@ -97,6 +97,19 @@ def main() -> None:
     perm_df = pd.DataFrame(rows).sort_values("f1_drop_mean", ascending=False)
     perm_df.to_csv(OUT_DIR / "permutation_by_group.csv", index=False)
 
+    # permutation importance of each soil column on its own (own rng, so the numbers above do not change)
+    soil_rng = np.random.default_rng(SEED)
+    soil_rows = []
+    for col in [c for c in features if c.startswith("soil_")]:
+        drops = []
+        for _ in range(N_REPEATS):
+            Xp = X_va.copy()
+            Xp[col] = Xp[col].values[soil_rng.permutation(len(Xp))]
+            drops.append(base - macro_f1(model, Xp, y_va))
+        soil_rows.append({"column": col, "f1_drop_mean": np.mean(drops), "f1_drop_std": np.std(drops)})
+    soil_df = pd.DataFrame(soil_rows).sort_values("f1_drop_mean", ascending=False)
+    soil_df.to_csv(OUT_DIR / "permutation_soil.csv", index=False)
+
     pd.set_option("display.width", 200)
     print("\nPermutation importance (macro F1 drop on val when the group is shuffled):")
     print(perm_df.to_string(index=False, float_format="%.4f"))

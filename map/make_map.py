@@ -5,8 +5,8 @@ band 1 = class code 1-7, band 2 = confidence 0-1, NoData outside forest stands.
 The model is trained on train+val WITHOUT any stand inside the map area, so every
 stand on the map is unseen.
 
-Area: 10 x 10 km southwest of Tartu (L-EST97 490000-500000 E, 6540000-6550000 N),
-chosen for many test stands and a mix of species.
+Area: 10 x 10 km in Subregion 2, western Estonia (L-EST97 490000-500000 E,
+6540000-6550000 N, centre about 59.04 N 23.91 E), chosen for many test stands and a mix of species.
 Outputs in output/map/: GeoTIFF, PNG preview, map_check.json (majority pixel class per
 stand vs the Forest Register) and map_check_stands.csv.
 

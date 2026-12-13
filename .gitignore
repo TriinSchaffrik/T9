@@ -10,6 +10,7 @@ data/*
 !data/soil_siffer_groups.csv
 output/*
 !output/models/
+!output/feature_importance/
 *.part
 
 # editor / tool settings
